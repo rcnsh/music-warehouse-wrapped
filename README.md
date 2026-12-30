@@ -201,8 +201,20 @@ npm run dev          # Vite on http://localhost:5173
 
 Open `http://localhost:5173/?fixture` to load the made-up sample in
 `src/remotion/fixture.json` (fictional artists) with no warehouse at all; this
-only works in the dev server. Against a real warehouse, run it locally with
-`CORS_ORIGINS` set to `http://localhost:5173`.
+only works in the dev server. Its covers must be PNG data URIs: SVG ones hang
+the page.
+
+Against a real warehouse, run it locally with `CORS_ORIGINS` set to
+`http://localhost:5173` and a throwaway read token. From your music-warehouse
+checkout:
+
+```bash
+npx wrangler dev --var CORS_ORIGINS:http://localhost:5173 --var READ_TOKEN:<any-string>
+```
+
+When editing slides, anchor text to the bottom with `Stack`
+(`src/remotion/ui/collage.tsx`), not a fixed `top`. A "Maximum update depth"
+warning in development when a `ThreeCanvas` first mounts is harmless.
 
 | Script | What it does |
 |---|---|
